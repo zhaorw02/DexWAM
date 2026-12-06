@@ -108,7 +108,7 @@ We recommend converting your robot's commanded joints to end-effector (EEF) pose
 
 ## Compute Normalization
 
-By default, we use relative EEF poses in the base-link coordinate frame. Hand joint positions remain absolute. We use q01/q99 normalization.
+By default, we use relative EEF poses in the base-link frame. Hand joint positions remain absolute. We use q01/q99 normalization.
 
 Replace the `TODO` paths and run:
 
