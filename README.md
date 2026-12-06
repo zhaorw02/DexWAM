@@ -51,10 +51,10 @@ Install FlashAttention from its [official PyPI release](https://pypi.org/project
 ```bash
 conda create -n dexwam python=3.10 -y
 conda activate dexwam
-python -m pip install -U pip
-python -m pip install torch==2.9.0+cu130 torchvision==0.24.0+cu130 --index-url https://download.pytorch.org/whl/cu130
-python -m pip install "flash-attn-4[cu13]==4.0.0b42"
-DS_BUILD_OPS=0 python -m pip install -e .
+pip install -U pip
+pip install torch==2.9.0+cu130 torchvision==0.24.0+cu130 --index-url https://download.pytorch.org/whl/cu130
+pip install "flash-attn-4[cu13]==4.0.0b42"
+DS_BUILD_OPS=0 pip install -e .
 ```
 
 ## Model Preparation
@@ -108,7 +108,7 @@ We recommend converting your robot's commanded joints to end-effector (EEF) pose
 
 ## Compute Normalization
 
-By default, normalization uses EEF pose deltas in base-link axes relative to the current measured pose, and absolute hand joint positions. It computes per-step 1st/99th percentile bounds for 24 future action steps.
+By default, EEF pose deltas are calculated relative to the robot's actual EEF pose at the start of each action sequence, using base-link axes. Hand joint positions remain absolute. We use q01/q99 normalization.
 
 Replace the `TODO` paths and run:
 
@@ -122,7 +122,7 @@ python scripts/compute_norm.py \
 
 Set `data.train.norm_path` in `configs/train.yaml` to the generated JSON. Alternatively, fill in the paths in [compute_norm.sh](compute_norm.sh) and run `bash compute_norm.sh`.
 
-## Training
+## Real Robot Post Training
 
 All training, model, and dataset settings are in `configs/train.yaml`.
 
@@ -145,4 +145,4 @@ If you find our work helpful, please consider citing:
 
 ## Acknowledgement
 
-Our code is based on this wonderful repo: [FastWAM](https://github.com/yuantianyuan01/FastWAM).
+Our code is based on these wonderful repositories: [FastWAM](https://github.com/yuantianyuan01/FastWAM) and [Wan2.2](https://github.com/Wan-Video/Wan2.2).
