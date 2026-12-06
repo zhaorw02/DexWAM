@@ -1,0 +1,139 @@
+output_dir: ./runs/train/${now:%Y-%m-%d}_${now:%H-%M-%S}
+batch_size: 4
+num_workers: 8
+prefetch_factor: 4
+dataloader_in_order: false
+lr_scheduler_type: constant
+learning_rate: 2.0e-05
+num_epochs: 1
+max_steps: 10000
+log_every: 1
+save_every: 5000
+gradient_accumulation_steps: 1
+mixed_precision: bf16
+seed: 6198
+max_grad_norm: 1.0
+weight_decay: 0.01
+resume: null
+init_video_checkpoint: null
+init_checkpoint: TODO
+init_checkpoint_view_names:
+- cam_high
+ema:
+  enabled: true
+  decay: 0.9999
+  warmup: true
+  device: model
+  sharded: true
+  power: 0.75
+checkpoint:
+  save_training_state: false
+wandb:
+  enabled: false
+  workspace: null
+  project: dexwam
+  name: train
+  group: null
+  mode: online
+data:
+  train:
+    _target_: dexwam.datasets.processed.ProcessedDataset
+    root: TODO
+    include_episode_ranges: {}
+    video_stride: 4
+    qpos_repr: absolute
+    norm_path: TODO
+    state_norm_path: null
+    range_cache_mb: 16
+    split: null
+    val_ratio: 0.0
+    split_seed: 6198
+    task_names:
+    - your_task
+    prompt_override: 'TODO: Describe your task.'
+model:
+  _target_: dexwam.models.wan22.dexwam.create_dexwam
+  model_id: TODO
+  tokenizer_model_id: TODO
+  tokenizer_max_len: 512
+  load_text_encoder: true
+  vae_pretrained_path: TODO
+  redirect_common_files: false
+  mot_checkpoint_mixed_attn: false
+  compile_training_denoise: false
+  action_dit_pretrained_path: null
+  skip_dit_load_from_pretrain: false
+  state_dim: null
+  train_video_only: false
+  view_names:
+  - cam_high
+  - cam_left_wrist
+  - cam_right_wrist
+  video_full_noise_prob: 0.0
+  action_rope_factor: 8.0
+  attention_backend: flash_attn
+  wrist_view_dropout_prob: 0.5
+  training_rtc: true
+  rtc_simulated_delay: 14
+  rtc_delay_distribution: uniform
+  rtc_delay_choices: null
+  video_dit_config:
+    has_image_input: false
+    patch_size:
+    - 1
+    - 2
+    - 2
+    in_dim: 48
+    hidden_dim: 3072
+    ffn_dim: 14336
+    freq_dim: 256
+    text_dim: 4096
+    out_dim: 48
+    num_heads: 24
+    attn_head_dim: 128
+    num_layers: 30
+    eps: 1.0e-06
+    seperated_timestep: true
+    require_clip_embedding: false
+    require_vae_embedding: false
+    fuse_vae_embedding_in_latents: true
+    use_gradient_checkpointing: ${model.mot_checkpoint_mixed_attn}
+    video_attention_mask_mode: first_frame_causal
+  action_dit_config:
+    encoder_rms_norm: false
+    action_dim: 67
+    hidden_dim: 1024
+    ffn_dim: 4096
+    num_heads: 24
+    attn_head_dim: 128
+    num_layers: 30
+    text_dim: 4096
+    freq_dim: 256
+    eps: 1.0e-06
+    use_gradient_checkpointing: ${model.mot_checkpoint_mixed_attn}
+  video_scheduler:
+    train_shift: 6.0
+    infer_shift: 6.0
+    num_train_timesteps: 1000
+  action_scheduler:
+    train_shift: 1.0
+    infer_shift: 1.0
+    num_train_timesteps: 1000
+  loss:
+    lambda_video: 1.0
+    lambda_action: 1.0
+  video_enhance:
+    brightness: 0.15
+    contrast: 0.15
+    saturation: 0.15
+    hue: 0.0
+    cond_noise_prob: 0.5
+    cond_noise_range:
+    - 0.0
+    - 0.05
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null
