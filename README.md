@@ -104,11 +104,11 @@ datasets_dir/                 # dataset root
 
 ## Action Conversion
 
-We recommend converting your robot's commanded joints to end-effector (EEF) poses for training. Use EEF poses in the robot base-link frame; relative action targets also use base-link axes.
+We recommend converting your robot's commanded joints to end-effector (EEF) poses for training. 
 
 ## Compute Normalization
 
-By default, we use relative EEF poses in the base-link frame. Hand joint positions remain absolute. We use q01/q99 normalization.
+By default, we use relative EEF wrist poses in the base-link frame. Hand joint positions remain absolute. We use q01/q99 normalization.
 
 Replace the `TODO` paths and run:
 
