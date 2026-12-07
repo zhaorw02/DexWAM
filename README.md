@@ -22,7 +22,7 @@
   &nbsp;&nbsp;
   <a href="https://zhaorw02.github.io/DexWAM"><img src="https://img.shields.io/badge/Project-Page-brightgreen" alt="Project Page"></a>
   &nbsp;&nbsp;
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT"></a>
+  <a href="https://www.youtube.com/watch?v=9evKxn71T7c"><img src="https://img.shields.io/badge/YouTube-Video-red" alt="YouTube Video"></a>
   &nbsp;&nbsp;
   <a href="https://huggingface.co/zzzrw/DexWAM"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Weights-HF-orange" alt="Weights on Hugging Face"></a>
 </p>
