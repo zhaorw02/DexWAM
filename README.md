@@ -48,7 +48,7 @@ cd DexWAM
 
 ## Environment Setup
 
-Install the FlashAttention wheel matching your environment.
+Install the FlashAttention wheel that matches your environment.
 
 ```bash
 conda create -n dexwam python=3.10 -y
