@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="#bibtex" title="arXiv link coming soon"><img src="https://img.shields.io/badge/arXiv-Coming_Soon-b31b1b" alt="arXiv: Coming Soon"></a>
+  <a href="https://arxiv.org/abs/2612.09718"><img src="https://img.shields.io/badge/arXiv-2612.09718-b31b1b" alt="arXiv: 2612.09718"></a>
   &nbsp;&nbsp;
   <a href="https://zhaorw02.github.io/DexWAM"><img src="https://img.shields.io/badge/Project-Page-brightgreen" alt="Project Page"></a>
   &nbsp;&nbsp;
