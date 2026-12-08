@@ -48,7 +48,7 @@ cd DexWAM
 
 ## Environment Setup
 
-Install FlashAttention from its [official PyPI release](https://pypi.org/project/flash-attn-4/4.0.0b42/) following the [official CuTe installation documentation](https://github.com/Dao-AILab/flash-attention/tree/main/flash_attn/cute).
+Install the FlashAttention wheel matching your environment.
 
 ```bash
 conda create -n dexwam python=3.10 -y
