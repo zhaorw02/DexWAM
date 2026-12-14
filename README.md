@@ -137,14 +137,11 @@ NPROC_PER_NODE=8 bash train.sh
 If you find our work helpful, please consider citing:
 
 ```bibtex
-@misc{zhao2026dexwamlearninggeneraldexterous,
-      title={DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data},
-      author={Ruowen Zhao and Rongxu Cui and Jingrui Pang and Zuyan Liu and Jiangfeng Liu and Jiahui Tian and Shuhe Huang and Chengwen Zhang and Chendong Xiang and Kai Ma and Hengkai Tan and Jun Zhu},
-      year={2026},
-      eprint={2612.09718},
-      archivePrefix={arXiv},
-      primaryClass={cs.RO},
-      url={https://arxiv.org/abs/2612.09718},
+@article{zhao2026dexwam,
+  title={DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data},
+  author={Zhao, Ruowen and Cui, Rongxu and Pang, Jingrui and Liu, Zuyan and Liu, Jiangfeng and Tian, Jiahui and Huang, Shuhe and Zhang, Chengwen and Xiang, Chendong and Ma, Kai and others},
+  journal={arXiv preprint arXiv:2612.09718},
+  year={2026}
 }
 ```
 
