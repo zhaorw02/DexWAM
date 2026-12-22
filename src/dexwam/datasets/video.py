@@ -1,24 +1,13 @@
 """Video decoding and episode splitting for robot datasets."""
-import io
 import math
 import random
 import torch
 from .common import resize_rgb
 
-def read_file(path, *, binary=False):
-    """Read local/S3 files; object-store credentials come from the environment."""
-    if "://" in path:
-        from megfile import smart_open
-        with smart_open(path, "rb" if binary else "r") as stream:
-            return stream.read()
-    with open(path, "rb" if binary else "r") as stream:
-        return stream.read()
-
 
 def _read_video_full(path, indices):
     from decord import VideoReader, cpu
-    source = io.BytesIO(read_file(path, binary=True)) if "://" in path else path
-    reader = VideoReader(source, ctx=cpu(0), num_threads=4)
+    reader = VideoReader(path, ctx=cpu(0), num_threads=4)
     total = len(reader)
     if total == 0:
         raise ValueError(f"Empty video: {path}")
@@ -33,7 +22,7 @@ def _read_video_full(path, indices):
 
 
 def _read_video(path, indices, size):
-    """Download the complete MP4, then decode selected frames like ss-falcon."""
+    """Decode selected frames from a local MP4."""
     frames = _read_video_full(path, indices)
     return torch.stack([resize_rgb(frame, size) for frame in frames], dim=1)
 

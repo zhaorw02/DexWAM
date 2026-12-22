@@ -1,6 +1,4 @@
 accelerate==1.12.0
-av==16.0.1
-boto3==1.35.99
 deepspeed==0.18.5
 einops==0.8.1
 huggingface_hub==0.36.2
@@ -14,7 +12,6 @@ rich==14.2.0
 safetensors==0.5.3
 transformers==4.53.3
 wandb==0.23.1
-megfile==5.0.15
 decord==0.6.0
 ftfy==6.3.1
 nvidia-cutlass-dsl[cu13]==4.9.0

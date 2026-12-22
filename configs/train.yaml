@@ -44,7 +44,6 @@ data:
     qpos_repr: absolute
     norm_path: TODO
     state_norm_path: null
-    range_cache_mb: 16
     split: null
     val_ratio: 0.0
     split_seed: 6198
